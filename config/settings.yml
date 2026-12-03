@@ -1,0 +1,9 @@
+plugins:
+  werknetz_pro_enabled:
+    default: true
+    client: true
+  werknetz_pro_group:
+    default: "werknetz_pro"
+    client: true
+  werknetz_pro_benachrichtigung_email:
+    default: "kontakt.werknetz@gmail.com"

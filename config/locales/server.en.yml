@@ -1,0 +1,5 @@
+en:
+  site_settings:
+    werknetz_pro_enabled: "Enable Werknetz Pro (account storage, Pro lock, withdrawal and cancellation function)"
+    werknetz_pro_group: "Group name(s) with Pro access, separate several with |. Staff always has access."
+    werknetz_pro_benachrichtigung_email: "A copy of every cancellation and withdrawal is sent to this address."

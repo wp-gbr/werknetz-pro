@@ -1,0 +1,5 @@
+de:
+  site_settings:
+    werknetz_pro_enabled: "Werknetz Pro aktivieren (Speichern im Konto, Pro-Sperre, Widerrufs- und Kündigungsfunktion)"
+    werknetz_pro_group: "Name der Gruppe(n) mit Pro-Zugang, mehrere mit | trennen. Admins und Moderatoren haben immer Zugang."
+    werknetz_pro_benachrichtigung_email: "An diese Adresse geht eine Kopie jeder Kündigung und jedes Widerrufs."
