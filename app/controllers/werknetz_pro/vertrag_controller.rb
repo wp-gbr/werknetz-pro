@@ -14,6 +14,11 @@ module ::WerknetzPro
       "widerruf" => "Widerruf",
     }.freeze
 
+    # Grammatik: "deine Kündigung" / "deinen Widerruf", "Neue Kündigung" / "Neuer Widerruf"
+    AKKUSATIV = { "kuendigung" => "deine Kündigung", "widerruf" => "deinen Widerruf" }.freeze
+    GENITIV = { "kuendigung" => "deiner Kündigung", "widerruf" => "deines Widerrufs" }.freeze
+    NEU = { "kuendigung" => "Neue Kündigung", "widerruf" => "Neuer Widerruf" }.freeze
+
     def create
       RateLimiter.new(nil, "werknetz-pro-vertrag-#{request.remote_ip}", 6, 1.hour).performed!
 
@@ -54,7 +59,7 @@ module ::WerknetzPro
       zeilen = []
       zeilen << "Hallo #{name},"
       zeilen << ""
-      zeilen << "wir haben deine #{bezeichnung} erhalten. Hier die Eingangsbestätigung:"
+      zeilen << "wir haben #{AKKUSATIV[art]} erhalten. Hier die Eingangsbestätigung:"
       zeilen << ""
       zeilen << "- Art: #{bezeichnung}"
       zeilen << "- Vertrag: #{vertrag}"
@@ -76,12 +81,12 @@ module ::WerknetzPro
       zeilen << "W&P GbR – Werknetz"
       text = zeilen.join("\n")
 
-      betreff = "Eingangsbestätigung deiner #{bezeichnung} – Werknetz (Nr. #{anfrage.id})"
+      betreff = "Eingangsbestätigung #{GENITIV[art]} – Werknetz (Nr. #{anfrage.id})"
       mail_ok = Mailer.senden(email, betreff, text)
 
       kopie = SiteSetting.werknetz_pro_benachrichtigung_email.to_s.strip
       if EmailAddressValidator.valid_value?(kopie)
-        Mailer.senden(kopie, "Neue #{bezeichnung} (Nr. #{anfrage.id}) von #{name}", text)
+        Mailer.senden(kopie, "#{NEU[art]} (Nr. #{anfrage.id}) von #{name}", text)
       end
 
       render json: success_json.merge(nummer: anfrage.id, zeit: zeit, art: bezeichnung, mail: mail_ok)
